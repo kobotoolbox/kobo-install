@@ -49,7 +49,10 @@ class Upgrading:
             )
             pip_cmd = kpi_run_command + [
                 'bash', '-c',
-                'if [ -f dependencies/pip/dev_requirements.txt ]; then'
+                # Older KPI versions keep these files in `dependencies/pip/`.
+                'if [ -f requirements/dev_requirements.txt ]; then'
+                ' uv pip sync requirements/dev_requirements.txt;'
+                ' elif [ -f dependencies/pip/dev_requirements.txt ]; then'
                 ' uv pip sync dependencies/pip/dev_requirements.txt; fi'
             ]
             result = subprocess.run(
